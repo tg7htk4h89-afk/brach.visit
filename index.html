@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KIB Branch Visit Reports — Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="logo">KIB</div>
+      <h1>Branch Visit Reports</h1>
+      <p>Quality Control &amp; Area Operations Portal</p>
+    </div>
+
+    <div id="error" class="alert alert-error hidden"></div>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" required placeholder="you@kib.com.kw" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="btnLogin">
+        <span id="btnLoginText">Sign in</span>
+      </button>
+    </form>
+
+    <div class="demo-hint" id="demoHint">
+      <b>Demo accounts</b><br>
+      Head of QC &nbsp;— <code>hqc@kib.com.kw</code> / <code>hqc123</code><br>
+      Area Manager 1 — <code>aom1@kib.com.kw</code> / <code>aom1</code><br>
+      Area Manager 2 — <code>aom2@kib.com.kw</code> / <code>aom2</code>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/forms-data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
+  /* Hide demo hint once real n8n is wired */
+  if (!CONFIG.DEMO_MODE) document.getElementById("demoHint").style.display = "none";
+
+  /* Redirect if already signed in */
+  if (Auth.currentUser()) location.href = "portal.html";
+
+  const form = document.getElementById("loginForm");
+  const errBox = document.getElementById("error");
+  const btn = document.getElementById("btnLogin");
+  const btnText = document.getElementById("btnLoginText");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errBox.classList.add("hidden");
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    btn.disabled = true;
+    btnText.innerHTML = '<span class="spinner"></span> Signing in…';
+    try {
+      await Auth.login(email, password);
+      location.href = "portal.html";
+    } catch (err) {
+      errBox.textContent = err.message || "Sign in failed.";
+      errBox.classList.remove("hidden");
+      btn.disabled = false;
+      btnText.textContent = "Sign in";
+    }
+  });
+</script>
+</body>
+</html>

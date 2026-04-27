@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KIB Branch Visit Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">KIB</div>
+      <div class="brand-text">
+        <b>Branch Visits</b>
+        <small>Quality Control Portal</small>
+      </div>
+    </div>
+
+    <div class="nav-section">Main</div>
+    <a href="#home"        class="nav-link" data-route="home"><span class="ico">◰</span> Overview</a>
+    <a href="#new-visit"   class="nav-link" data-route="new-visit" data-roles="HQC,AOM"><span class="ico">+</span> New Visit Report</a>
+    <a href="#my-reports"  class="nav-link" data-route="my-reports"><span class="ico">☰</span> Submitted Reports</a>
+
+    <div class="nav-section">Insights</div>
+    <a href="#branch-dash" class="nav-link" data-route="branch-dash"><span class="ico">▤</span> Branch Dashboard</a>
+    <a href="#aom-dash"    class="nav-link" data-route="aom-dash"><span class="ico">◈</span> Area Manager Dashboard</a>
+    <a href="#hqc-dash"    class="nav-link" data-route="hqc-dash" data-roles="HQC"><span class="ico">★</span> Quality Control Overview</a>
+    <a href="#issues"      class="nav-link" data-route="issues"><span class="ico">⚠</span> Issues &amp; Mistakes</a>
+
+    <div style="flex:1"></div>
+    <a href="#" class="nav-link" id="btnLogout"><span class="ico">⎋</span> Sign out</a>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    <div class="title" id="pageTitle">Overview</div>
+    <div class="user">
+      <div class="avatar" id="userInitials">--</div>
+      <div class="user-meta">
+        <span class="name" id="userName">—</span>
+        <span class="role" id="userRole">—</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main" id="view">
+    <div class="loading"><span class="spinner"></span> Loading…</div>
+  </main>
+</div>
+
+<!-- Image modal -->
+<div class="modal-backdrop" id="imgModal" hidden>
+  <img id="imgModalImg" src="" alt="">
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/forms-data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
